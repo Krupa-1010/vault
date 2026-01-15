@@ -8,6 +8,9 @@ import uuid
 import os
 import shutil
 import sys
+import json
+
+import sys
 
 print("🚀 Starting FastAPI application...")
 
@@ -25,20 +28,22 @@ print("📁 Upload directory set to:", UPLOAD_DIR)
 # ---------------------------
 
 try:
-    print("🔥 Initializing Firebase...")
-    cred = credentials.Certificate("firebase-credentials.json")
+    firebase_creds = os.getenv("FIREBASE_CREDENTIALS")
+
+    if firebase_creds:
+        # Used on Render (production)
+        cred = credentials.Certificate(json.loads(firebase_creds))
+        print("🔐 Firebase credentials loaded from environment variable")
+    else:
+        # Used locally (development)
+        cred = credentials.Certificate("firebase-credentials.json")
+        print("📁 Firebase credentials loaded from local file")
+
     firebase_admin.initialize_app(cred)
     print("✅ Firebase initialized successfully")
+
 except Exception as e:
     print("❌ Firebase initialization FAILED")
-    print("ERROR:", e)
-    sys.exit(1)
-
-try:
-    db = firestore.client()
-    print("✅ Firestore client created")
-except Exception as e:
-    print("❌ Firestore client creation FAILED")
     print("ERROR:", e)
     sys.exit(1)
 
