@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Vault – Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="gallery-header">
+        <h1>📸 Memory Gallery</h1>
+        <p>Your saved moments</p>
+    </header>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-container" id="gallery"></div>
+
+    <!-- Modal -->
+    <div class="modal" id="memoryModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <img id="modalImage" />
+            <h2 id="modalTitle"></h2>
+            <p id="modalCaption"></p>
+            <p id="modalDescription"></p>
+            <p class="modal-date" id="modalDate"></p>
+        </div>
+    </div>
+
+    <script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+
+# Secrets
+backend/firebase-credentials.json
+.env
+
+# Python
+**/__pycache__/
+**/*.pyc
+.venv
+venv/
+
+# Uploads
+backend/uploads/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store

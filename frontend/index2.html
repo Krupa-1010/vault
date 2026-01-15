@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Memory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h1 class="form-title">Add a Memory</h1>
+
+        <form id="memoryForm">
+
+            <!-- Title -->
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" placeholder="Memory title" required>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Memory Description</label>
+                <textarea id="description" rows="4" placeholder="Write your memory..." required></textarea>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group">
+                <label>Upload Image</label>
+                <div class="image-upload">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <p id="uploadText">Click to upload an image</p>
+                    <img id="imagePreview" alt="">
+                </div>
+            </div>
+
+            <!-- Mood Selector -->
+            <div class="form-group">
+                <label>Mood (optional)</label>
+                <div class="mood-selector">
+                    <span class="mood">😊</span>
+                    <span class="mood">😢</span>
+                    <span class="mood">⭐</span>
+                    <span class="mood">🎉</span>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="save-btn">Save Memory</button>
+
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
